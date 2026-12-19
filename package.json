@@ -1,0 +1,18 @@
+{
+  "name": "jiangong",
+  "productName": "监工",
+  "version": "1.1.0",
+  "description": "一个带有静态和动态奶牛猫精灵的本地待办清单",
+  "main": "src/main.js",
+  "author": "jiangong",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js",
+    "pack": "electron-packager . 监工 --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}

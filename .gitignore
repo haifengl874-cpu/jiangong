@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+*.asar
+*.exe
+*.log
+.env
+.DS_Store
+Thumbs.db
+大咪动作预览/
+private-assets/
+src/dami/meow*.wav
