@@ -34,9 +34,9 @@ npm run pack
 
 ## 下载 Windows 版本
 
-打开仓库的 [Releases](https://github.com/haifengl874-cpu/jiangong/releases) 页面，下载最新的 `监工-windows-x64.zip`，解压后运行 `JianGong.exe`。推送版本标签后，GitHub Actions 会自动生成新的 Windows ZIP。
+打开仓库的 [Releases](https://github.com/haifengl874-cpu/jiangong/releases) 页面，下载最新的 `jiangong-windows-x64.zip`，解压后运行 `JianGong.exe`。推送版本标签后，GitHub Actions 会自动生成新的 Windows ZIP。
 
-macOS 用户可以下载 `监工-mac-arm64.zip`（Apple 芯片）或 `监工-mac-intel.zip`（Intel 芯片）。这是未签名测试版，首次打开时如果 macOS 拦截，请到“系统设置 → 隐私与安全性”中点击“仍要打开”。
+macOS 用户可以下载 `jiangong-mac-arm64.zip`（Apple 芯片）或 `jiangong-mac-intel.zip`（Intel 芯片）。这是未签名测试版，首次打开时如果 macOS 拦截，请到“系统设置 → 隐私与安全性”中点击“仍要打开”。
 
 更完整的说明见 [安装说明](docs/安装说明.md)。
 
