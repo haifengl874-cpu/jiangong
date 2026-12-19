@@ -1,0 +1,46 @@
+name: macOS release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check JavaScript
+        run: npm run check
+      - name: Package Apple Silicon app
+        run: npx electron-packager . 监工 --platform=darwin --arch=arm64 --out=dist --overwrite
+      - name: Package Intel app
+        run: npx electron-packager . 监工 --platform=darwin --arch=x64 --out=dist --overwrite
+      - name: Create ZIP files
+        run: |
+          mkdir -p release
+          ditto -c -k --sequesterRsrc --keepParent "dist/监工-darwin-arm64" "release/监工-mac-arm64.zip"
+          ditto -c -k --sequesterRsrc --keepParent "dist/监工-darwin-x64" "release/监工-mac-intel.zip"
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: jiangong-macos
+          path: release/*.zip
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: false
+          files: release/*.zip
