@@ -32,6 +32,12 @@ npm run check
 npm run pack
 ```
 
+## 下载 Windows 版本
+
+打开仓库的 [Releases](https://github.com/haifengl874-cpu/jiangong/releases) 页面，下载最新的 `监工-windows-x64.zip`，解压后运行 `JianGong.exe`。推送版本标签后，GitHub Actions 会自动生成新的 Windows ZIP。
+
+更完整的说明见 [安装说明](docs/安装说明.md)。
+
 ## 动态猫咪素材
 
 动态模式使用 `src/dami/black.png`、`walk.png`、`jump.png`、`daily3.png` 和 `roll3.png`。这些素材来自本项目的设计预览，后续可以替换为新的分帧素材。
