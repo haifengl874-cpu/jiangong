@@ -26,6 +26,17 @@ npm start
 npm run check
 ```
 
+## Android / iOS 移动版
+
+项目已加入 Capacitor 移动端基础工程。首次准备移动端源码：
+
+```bash
+npm install
+npm run mobile:prepare
+```
+
+在 macOS 上添加 iOS 工程需要 Xcode：`npm run mobile:add:ios`。添加 Android 工程需要 Android Studio：`npm run mobile:add:android`。桌面版的悬浮猫功能在手机上会退化为 App 内的动态猫咪；Android 悬浮窗和 iOS 小组件需要后续单独适配。
+
 生成 Windows 文件夹版：
 
 ```powershell

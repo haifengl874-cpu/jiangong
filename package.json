@@ -9,10 +9,23 @@
   "scripts": {
     "start": "electron .",
     "check": "node --check src/main.js && node --check src/preload.js",
-    "pack": "electron-packager . 监工 --platform=win32 --arch=x64 --out=dist --overwrite"
+    "pack": "electron-packager . 监工 --platform=win32 --arch=x64 --out=dist --overwrite",
+    "mobile:prepare": "node scripts/prepare-mobile.mjs",
+    "mobile:add:android": "npm run mobile:prepare && cap add android",
+    "mobile:add:ios": "npm run mobile:prepare && cap add ios",
+    "mobile:sync": "npm run mobile:prepare && cap sync",
+    "mobile:open:android": "npm run mobile:sync && cap open android",
+    "mobile:open:ios": "npm run mobile:sync && cap open ios"
   },
   "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
     "electron": "^36.0.0",
     "electron-packager": "^17.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
   }
 }
